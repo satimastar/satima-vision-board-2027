@@ -19,3 +19,7 @@
 เมนูที่ 3 เนื้อหาจากไฟล์ SATIMA24.pdf ไม่แสดงราคา รูปอยู่ในโฟลเดอร์ `about/` ห้ามลบ
 
 หมวด Showcase of Our Products ฝังจาก Canva (SATIMA24 Product Catalog) แก้ใน Canva แล้วหน้าเว็บเปลี่ยนตาม
+
+## รับบทสวดมนต์
+
+คาถา 7 บท ตัวบทอ้างอิงเว็บไซต์วัดท่าซุง ชื่อบทใน `index.html` และ `apps-script/Code.gs` ต้องตรงกัน

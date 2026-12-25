@@ -2,10 +2,22 @@
 const TAB = {
   'คำตอบ': ['เวลาเข้าเล่น', 'เวลาที่เซฟ', 'เล่นนาน (นาที)', 'ชื่อคนตั้งเป้าหมาย', 'อีเมล', 'กิจกรรม', 'หัวข้อ', 'แพลตฟอร์มที่เซฟ', 'สถานที่ที่เลือก (เรียงลำดับ)', 'จำนวนสถานที่', 'ข้อความ', 'สไตล์ / สี', 'จำนวนรูปที่ใส่', 'โอกาสทำบุญที่สนใจ', 'ยินยอมเก็บข้อมูล', 'ยินยอมรับข่าวสาร', 'รหัสการเล่น', 'สถานะอีเมล', 'คำบนรูป'],
   'สถานที่ที่เลือก': ['เวลาที่เซฟ', 'รหัสการเล่น', 'ลำดับ', 'สถานที่', 'จังหวัด / ประเทศ', 'ภาค / โซน', 'หัวข้อ'],
-  'เข้าเล่น': ['เวลาเข้าเล่น', 'รหัสการเล่น']
+  'เข้าเล่น': ['เวลาเข้าเล่น', 'รหัสการเล่น'],
+  'เลือกบทสวด': ['เวลา', 'รหัสการเล่น', 'บทสวด', 'วิธีเลือก', 'การกระทำ']
 };
 
 const SITE = 'https://satimastar.github.io/satima-vision-board-2027/';
+const NAMO = 'นะโม ตัสสะ ภะคะวะโต อะระหะโต สัมมาสัมพุทธัสสะ';
+// ตัวบทอ้างอิงจากเว็บไซต์วัดท่าซุง ชื่อต้องตรงกับบนหน้าเว็บ
+const PRAY = {
+  "คาถาเงินล้าน": {"w": "ตั้งต้นใหม่ เรื่องงานและเงิน", "at": 1, "r": "สวด ๙ จบ ว่าให้ครบทั้งบท", "t": ["สัมปจิตฉามิ", "นาสังสิโม", "พรหมา จะ มหาเทวา สัพเพยักขา ปะรายันติ", "พรหมา จะ มหาเทวา อภิลาภา ภะวันตุ เม", "มหาปุญโญ มหาลาโภ ภะวันตุ เม", "มิเตพาหุหะติ", "พุทธะมะอะอุ นะโมพุทธายะ", "วิระทะโย วิระโคนายัง วิระหิงสา", "วิระทาสี วิระทาสา วิระอิตถิโย", "พุทธัสสะ มานีมามะ พุทธัสสะ สวาโหม", "สัมปติจฉามิ", "เพ็ง ๆ พา ๆ หา ๆ ฤๅ ๆ"]},
+  "คาถาเรียกจิตตนเอง": {"w": "วันที่ใจฟุ้งซ่าน", "at": 1, "r": "ว่าไปพร้อมลมหายใจเข้าออก ตามสบาย", "t": ["อิติ สัมมาสัมพุทธัสสะ", "มะมะ จิตตัง"]},
+  "คาถาป้องกันอันตราย": {"w": "ก่อนออกจากบ้าน", "at": 1, "r": "ภาวนาในใจก่อนก้าวออกจากบ้าน", "t": ["รูปพระพุทโธ โหหิ"]},
+  "คาถาอาราธนาพระเครื่อง": {"w": "เมื่อห้อยพระติดตัว", "at": 1, "r": "ยกพระขึ้นพนมมือ ว่า ๓ จบ", "t": ["อิทธิฤทธิ พุทธะนิมิตตัง", "ขอเดชะเดชัง ขอเดชเดชะ", "จงมาเป็นที่พึ่งของ มะอะอุ", "ณ กาลบัดนี้เถิด"]},
+  "คาถาปราโมทย์": {"w": "อยากให้ใจแจ่มใส", "at": 0, "r": "จับลมหายใจเข้าออก แล้วภาวนาซ้ำ", "t": ["ปราโมทย์"]},
+  "คำขอขมาพระรัตนตรัย": {"w": "อยากเริ่มใหม่ด้วยใจเบา", "at": 1, "r": "สวดก่อนเริ่มบทอื่น หรือก่อนนอน", "t": ["สัพพัง อะปะราธัง ขะมะถะ เม ภันเต", "อุกาสะ ทวารัตตะเยนะ กะตัง", "สัพพัง อะปะราธัง ขะมะถะ เม ภันเต", "อุกาสะ ขะมามิ ภันเต"]},
+  "คำอุทิศส่วนกุศล": {"w": "คิดถึงคนที่จากไป", "at": 0, "r": "ว่าหลังทำบุญหรือสวดมนต์เสร็จ", "t": ["อิทัง ปุญญะผะลัง", "ขออุทิศส่วนกุศลนี้", "ให้แก่ท่านทั้งหลายที่ล่วงลับไปแล้ว", "ที่เสวยความสุขอยู่ก็ดี เสวยความทุกข์อยู่ก็ดี", "เป็นญาติก็ดี มิใช่ญาติก็ดี", "ขอท่านทั้งหลายจงโมทนาส่วนกุศลนี้", "พึงได้รับประโยชน์ ความสุข", "เช่นเดียวกับข้าพเจ้าจะพึงได้รับ", "ณ กาลบัดเดี๋ยวนี้เถิด"]}
+};
 const LINE_URL = 'https://line.me/R/ti/p/@satima24';
 
 function doGet() {
@@ -21,6 +33,7 @@ function doPost(e) {
     const q = JSON.parse(e.postData.contents);
     out = {};
     if (q.fn === 'visit') out = logVisit(q.d);
+    else if (q.fn === 'pick') out = logPick(q.d);
     else if (q.fn === 'save') out = saveResponse(q.d);
     else throw new Error('คำสั่งไม่ถูกต้อง');
     out.ok = true;
@@ -43,7 +56,14 @@ function setup() {
 // บันทึกเวลาทุกครั้งที่มีคนเปิดเว็บ ไม่มีชื่อหรืออีเมล
 function logVisit(sid) {
   append_('เข้าเล่น', [[new Date(), clean_(sid, 24)]]);
-  return { mail: true };
+  return { mail: true, pray: true };
+}
+
+// บันทึกทุกครั้งที่กดเปิดอ่านหรือกดโหลดบทสวด ไม่มีชื่อหรืออีเมล
+function logPick(d) {
+  if (!PRAY[d.topic]) throw new Error('ไม่พบบทสวด');
+  append_('เลือกบทสวด', [[new Date(), clean_(d.sid, 24), d.topic, d.how === 'ระฆังเลือกให้' ? 'ระฆังเลือกให้' : 'เลือกเอง', d.act === 'กดโหลด' ? 'กดโหลด' : 'เปิดอ่าน']]);
+  return {};
 }
 
 function saveResponse(d) {
@@ -51,6 +71,7 @@ function saveResponse(d) {
   if (!name) throw new Error('ยังไม่ได้ใส่ชื่อ');
   if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)) throw new Error('อีเมลไม่ถูกต้อง');
   if (d.consent !== true) throw new Error('ยังไม่ได้ให้ความยินยอม');
+  if (d.activity === 'รับบทสวดมนต์' && !PRAY[d.topic]) throw new Error('ไม่พบบทสวด');
   const now = new Date();
   let start = new Date(Number(d.start));
   if (!(start <= now) || now - start > 864e5) start = now;
@@ -170,22 +191,26 @@ function mapQuery_(name, prov, topic) {
 }
 
 function buildMail_(row, places) {
-  const merit = row[5] !== 'Vision Board', who = safe_(row[3]) || 'คุณ', hi = who === 'คุณ' ? 'คุณ' : 'คุณ' + who;
-  const list = merit
+  const pray = row[5] === 'รับบทสวดมนต์' ? PRAY[row[6]] : null, merit = !pray && row[5] !== 'Vision Board', who = safe_(row[3]) || 'คุณ', hi = who === 'คุณ' ? 'คุณ' : 'คุณ' + who;
+  const list = pray ? [] : merit
     ? places.map(function (p) { return [safe_(p[0]), [safe_(p[1]), p[3]].filter(String).join(' · '), p[2] === 'ออนไลน์' || p[3] === 'ทำบุญออนไลน์' ? '' : mapQuery_(safe_(p[0]), safe_(p[1]), p[3])]; })
     : String(row[18] || '').split('\n').map(function (x) { return [safe_(x), '', '']; });
   const items = list.filter(function (x) { return x[0]; });
-  const word = safe_(merit ? row[10] : String(row[10]).split(' / ').slice(1).join(' / '));
-  const title = merit ? 'ที่ที่' + hi + 'อยากไปทำบุญ' : 'ปี 2027 ของ' + hi;
-  const lead = merit ? 'กดนำทางที่แต่ละที่ได้เลย เก็บเมลนี้ไว้ใช้วันเดินทาง' : 'โฟกัสเรื่อง' + row[6] + ' และนี่คือสิ่งที่ตั้งใจไว้';
-  const cta = merit
+  const word = pray ? '' : safe_(merit ? row[10] : String(row[10]).split(' / ').slice(1).join(' / '));
+  const title = pray ? 'บทสวดประจำใจของ' + hi : merit ? 'ที่ที่' + hi + 'อยากไปทำบุญ' : 'ปี 2027 ของ' + hi;
+  const lead = pray ? 'เก็บเมลนี้ไว้ เปิดสวดตามได้ทุกเมื่อที่ใจต้องการ' : merit ? 'กดนำทางที่แต่ละที่ได้เลย เก็บเมลนี้ไว้ใช้วันเดินทาง' : 'โฟกัสเรื่อง' + row[6] + ' และนี่คือสิ่งที่ตั้งใจไว้';
+  const cta = pray
+    ? ['ให้การสวดมนต์เป็นจุดเริ่มของการให้', 'ถ้าอยากทำบุญต่อ สติมาช่วยเตรียมชุดสังฆทาน ผ้าไตร และพวงมาลัยให้ได้', 'คุยกับสติมาทาง LINE']
+    : merit
     ? ['พร้อมไปที่แรกเมื่อไหร่ ทักสติมาได้เลย', 'ชุดสังฆทาน ผ้าไตร และพวงมาลัย เราช่วยเตรียมให้เหมาะกับที่ที่คุณจะไป', 'ให้สติมาช่วยเตรียมของ']
     : ['เริ่มปีใหม่ด้วยการให้เล็ก ๆ สักครั้ง', 'ถ้าอยากทำบุญปีใหม่หรือวันเกิด สติมาช่วยจัดชุดให้ตั้งแต่ต้นจนพร้อมถวาย', 'คุยกับสติมาทาง LINE'];
   const F = "font-family:Prompt,'Noto Sans Thai',Tahoma,sans-serif;", S = "font-family:Tinos,'Times New Roman',serif;";
   const MAP = 'https://www.google.com/maps/search/?api=1&query=', NAV = 'https://www.google.com/maps/dir/?api=1&destination=';
   const facts = [
     ['ชื่อ', who === 'คุณ' ? '' : who],
-    [merit ? 'หัวข้อที่เลือก' : 'เรื่องที่โฟกัส', row[6]],
+    [pray ? 'บทสวดที่เลือก' : merit ? 'หัวข้อที่เลือก' : 'เรื่องที่โฟกัส', row[6]],
+    ['เหมาะกับ', pray ? pray.w : ''],
+    ['วิธีสวด', pray ? pray.r : ''],
     [merit ? 'จำนวนสถานที่' : 'สิ่งที่ตั้งใจ', items.length ? items.length + (merit ? ' ที่' : ' ข้อ') : ''],
     ['ช่วงที่อยากทำบุญ', row[13]],
     ['ข้อความถึงตัวเอง', word]
@@ -193,7 +218,11 @@ function buildMail_(row, places) {
   const bullets = facts.map(function (f) {
     return '<tr><td width="18" valign="top" style="padding:4px 0;color:#BC264B;font-size:18px;line-height:1.5">&bull;</td><td style="padding:4px 0;font-size:16px;line-height:1.6;color:#14385E;' + F + '"><span style="color:#4A6078">' + f[0] + ':</span> ' + esc_(f[1]) + '</td></tr>';
   }).join('');
-  const rows = items.map(function (x, i) {
+  const verse = pray ? (pray.at ? ['ตั้งนะโม ๓ จบ', NAMO] : []).concat(pray.t) : [];
+  const rows = pray ? verse.map(function (x, i) {
+    const lead2 = pray.at && i < 2;
+    return '<tr><td align="center" style="padding:' + (lead2 ? '4px 0' : '12px 0') + ';' + (lead2 ? '' : 'border-bottom:1px solid #EFE7D6;') + 'color:' + (lead2 ? '#4A6078' : '#14385E') + ';font-size:' + (lead2 ? 16 : 21) + 'px;line-height:1.7;' + F + '">' + esc_(x).replace(/ ๆ/g, '&nbsp;ๆ').split(' ').map(function (w) { return '<span style="white-space:nowrap">' + w + '</span>'; }).join(' ') + '</td></tr>';
+  }).join('') : items.map(function (x, i) {
     return '<tr><td width="52" valign="top" style="padding:12px 0;border-bottom:1px solid #EFE7D6"><table role="presentation" cellpadding="0" cellspacing="0"><tr><td width="36" height="36" align="center" bgcolor="' + (i ? '#14385E' : '#BC264B') + '" style="border-radius:18px;color:#ffffff;font-size:18px;font-weight:bold;' + S + '">' + (i + 1) + '</td></tr></table></td>' +
       '<td style="padding:12px 0;border-bottom:1px solid #EFE7D6;color:#14385E;font-size:17px;line-height:1.5;' + F + '"><b style="font-weight:500">' + (x[2] ? '<a href="' + MAP + x[2] + '" style="color:#14385E;text-decoration:underline">' + esc_(x[0]) + '</a>' : esc_(x[0])) + '</b>' + (x[1] ? '<br><span style="font-size:14px;color:#4A6078">' + esc_(x[1]) + '</span>' : '') +
       (x[2] ? '<table role="presentation" cellpadding="0" cellspacing="0" style="margin-top:8px"><tr><td bgcolor="#14385E" style="border-radius:20px"><a href="' + NAV + x[2] + '" style="display:inline-block;padding:8px 20px;font-size:14px;color:#ffffff;text-decoration:none;' + F + '">นำทาง</a></td><td width="8"></td><td style="border-radius:20px;border:1px solid #14385E"><a href="' + MAP + x[2] + '" style="display:inline-block;padding:7px 18px;font-size:14px;color:#14385E;text-decoration:none;' + F + '">ดูแผนที่</a></td></tr></table>' : '') + '</td></tr>';
@@ -206,14 +235,14 @@ function buildMail_(row, places) {
     '<tr><td height="10" bgcolor="#14385E" style="font-size:0;line-height:0">&nbsp;</td></tr>' +
     '<tr><td style="padding:32px 32px 8px;color:#14385E;' + F + '"><h1 style="margin:0;font-size:27px;line-height:1.35;font-weight:400">' + esc_(title) + '</h1><p style="margin:10px 0 0;font-size:16px;line-height:1.7;color:#4A6078">' + esc_(lead) + '</p></td></tr>' +
     '<tr><td style="padding:16px 32px 4px"><table role="presentation" width="100%" cellpadding="0" cellspacing="0" bgcolor="#F8F3E7"><tr><td style="padding:14px 20px"><table role="presentation" cellpadding="0" cellspacing="0">' + bullets + '</table></td></tr></table></td></tr>' +
-    '<tr><td style="padding:22px 32px 0;color:#14385E;font-size:20px;' + F + '">' + (merit ? 'ที่ที่เลือกไว้ เรียงตามลำดับ' : 'สิ่งที่อยู่บนบอร์ด') + '</td></tr>' +
+    '<tr><td style="padding:22px 32px 0;color:#14385E;font-size:20px;' + F + '">' + (pray ? esc_(row[6]) : merit ? 'ที่ที่เลือกไว้ เรียงตามลำดับ' : 'สิ่งที่อยู่บนบอร์ด') + '</td></tr>' +
     '<tr><td style="padding:6px 32px 8px"><table role="presentation" width="100%" cellpadding="0" cellspacing="0">' + rows + '</table></td></tr>' +
-    '<tr><td align="center" style="padding:16px 32px 30px;' + F + '"><a href="' + SITE + '" style="color:#14385E;font-size:15px">กลับไปทำอีกใบ</a></td></tr>' +
+    '<tr><td align="center" style="padding:16px 32px 30px;' + F + '"><a href="' + SITE + '" style="color:#14385E;font-size:15px">' + (pray ? 'เลือกบทสวดอื่น' : 'กลับไปทำอีกใบ') + '</a></td></tr>' +
     '<tr><td align="center" bgcolor="#14385E" style="padding:34px 28px;color:#ffffff;' + F + '"><p style="margin:0;font-size:22px;line-height:1.45">' + cta[0] + '</p><p style="margin:10px 0 22px;font-size:15px;line-height:1.7;color:#DFE7EE">' + cta[1] + '</p>' +
     '<table role="presentation" cellpadding="0" cellspacing="0"><tr><td bgcolor="#F6C873" style="border-radius:30px"><a href="' + LINE_URL + '" style="display:inline-block;padding:14px 32px;color:#14385E;font-size:17px;font-weight:500;text-decoration:none;' + F + '">' + cta[2] + '</a></td></tr></table>' +
     '<p style="margin:18px 0 0;font-size:14px;color:#DFE7EE">LINE @satima24 &nbsp; โทร 064-553-9516</p></td></tr></table>' +
     '<p style="max-width:560px;margin:18px auto 0;font-size:12px;line-height:1.7;color:#4A6078;' + F + '">คุณได้รับอีเมลนี้เพราะมีการกรอกอีเมลนี้ในกิจกรรม Vision Board 2027 ของสติมา ถ้าไม่ใช่คุณ หรืออยากให้ลบข้อมูล ตอบกลับอีเมลนี้ได้เลย</p></td></tr></table></body></html>';
   const text = title + '\n' + lead + '\n\n' + facts.map(function (f) { return '• ' + f[0] + ': ' + f[1]; }).join('\n') + '\n\n' +
-    items.map(function (x, i) { return (i + 1) + '. ' + x[0] + (x[1] ? ' (' + x[1] + ')' : '') + (x[2] ? '\n   นำทาง: ' + NAV + x[2] : ''); }).join('\n') + '\n\n' + cta[0] + '\n' + cta[1] + '\nLINE @satima24 ' + LINE_URL + '\nโทร 064-553-9516\n\nถ้าไม่ใช่คุณที่กรอกอีเมลนี้ หรืออยากให้ลบข้อมูล ตอบกลับอีเมลนี้ได้เลย';
-  return { subject: (merit ? 'สรุปที่ทำบุญปี 2027 ของ' : 'สรุป Vision Board 2027 ของ') + hi, html: html, text: text };
+    verse.join('\n') + items.map(function (x, i) { return (i + 1) + '. ' + x[0] + (x[1] ? ' (' + x[1] + ')' : '') + (x[2] ? '\n   นำทาง: ' + NAV + x[2] : ''); }).join('\n') + '\n\n' + cta[0] + '\n' + cta[1] + '\nLINE @satima24 ' + LINE_URL + '\nโทร 064-553-9516\n\nถ้าไม่ใช่คุณที่กรอกอีเมลนี้ หรืออยากให้ลบข้อมูล ตอบกลับอีเมลนี้ได้เลย';
+  return { subject: (pray ? row[6] + ' บทสวดประจำใจของ' : merit ? 'สรุปที่ทำบุญปี 2027 ของ' : 'สรุป Vision Board 2027 ของ') + hi, html: html, text: text };
 }
