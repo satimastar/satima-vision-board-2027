@@ -157,22 +157,46 @@ function safe_(v) {
   return /https?:|www\.|\/\/|\w\.(com|net|org|co|th|io|me|ly|xyz|link|shop|site|app)\b/i.test(t) ? '' : t;
 }
 
+// ชื่อย่อบนเว็บบางชื่อค้นในแผนที่ไม่เจอ จึงแปลงเป็นชื่อเต็มก่อน
+function mapQuery_(name, prov, topic) {
+  let n = name;
+  if (topic === 'บ้านพักคนชรา') {
+    const full = 'ศูนย์พัฒนาการจัดสวัสดิการสังคมผู้สูงอายุ';
+    if (n.indexOf('ศูนย์ฯ ผู้สูงอายุ') === 0) n = n.replace('ศูนย์ฯ ผู้สูงอายุ', full + 'จังหวัด');
+    else if (['บ้านบางแค', 'บ้านธรรมปกรณ์', 'บ้านบุรีรัมย์', 'บ้านบางละมุง', 'บ้านทักษิณ'].indexOf(n) >= 0) n = full + n;
+    else if (n.indexOf('บ้าน') === 0) n = 'สถานสงเคราะห์คนชรา' + n;
+  }
+  return encodeURIComponent((n + (prov && n.indexOf(prov) < 0 ? ' ' + prov : '')).trim());
+}
+
 function buildMail_(row, places) {
   const merit = row[5] !== 'Vision Board', who = safe_(row[3]) || 'คุณ', hi = who === 'คุณ' ? 'คุณ' : 'คุณ' + who;
   const list = merit
-    ? places.map(function (p) { return [safe_(p[0]), [safe_(p[1]), p[3]].filter(String).join(' · ')]; })
-    : String(row[18] || '').split('\n').map(function (x) { return [safe_(x), '']; });
+    ? places.map(function (p) { return [safe_(p[0]), [safe_(p[1]), p[3]].filter(String).join(' · '), p[2] === 'ออนไลน์' || p[3] === 'ทำบุญออนไลน์' ? '' : mapQuery_(safe_(p[0]), safe_(p[1]), p[3])]; })
+    : String(row[18] || '').split('\n').map(function (x) { return [safe_(x), '', '']; });
   const items = list.filter(function (x) { return x[0]; });
   const word = safe_(merit ? row[10] : String(row[10]).split(' / ').slice(1).join(' / '));
   const title = merit ? 'ที่ที่' + hi + 'อยากไปทำบุญ' : 'ปี 2027 ของ' + hi;
-  const lead = merit ? 'เรียงตามลำดับที่เลือกไว้ เก็บเมลนี้ไว้เปิดดูตอนวางแผนได้เลย' : 'โฟกัสเรื่อง' + row[6] + ' และนี่คือสิ่งที่ตั้งใจไว้';
+  const lead = merit ? 'กดนำทางที่แต่ละที่ได้เลย เก็บเมลนี้ไว้ใช้วันเดินทาง' : 'โฟกัสเรื่อง' + row[6] + ' และนี่คือสิ่งที่ตั้งใจไว้';
   const cta = merit
     ? ['พร้อมไปที่แรกเมื่อไหร่ ทักสติมาได้เลย', 'ชุดสังฆทาน ผ้าไตร และพวงมาลัย เราช่วยเตรียมให้เหมาะกับที่ที่คุณจะไป', 'ให้สติมาช่วยเตรียมของ']
     : ['เริ่มปีใหม่ด้วยการให้เล็ก ๆ สักครั้ง', 'ถ้าอยากทำบุญปีใหม่หรือวันเกิด สติมาช่วยจัดชุดให้ตั้งแต่ต้นจนพร้อมถวาย', 'คุยกับสติมาทาง LINE'];
   const F = "font-family:Prompt,'Noto Sans Thai',Tahoma,sans-serif;", S = "font-family:Tinos,'Times New Roman',serif;";
+  const MAP = 'https://www.google.com/maps/search/?api=1&query=', NAV = 'https://www.google.com/maps/dir/?api=1&destination=';
+  const facts = [
+    ['ชื่อ', who === 'คุณ' ? '' : who],
+    [merit ? 'หัวข้อที่เลือก' : 'เรื่องที่โฟกัส', row[6]],
+    [merit ? 'จำนวนสถานที่' : 'สิ่งที่ตั้งใจ', items.length ? items.length + (merit ? ' ที่' : ' ข้อ') : ''],
+    ['ช่วงที่อยากทำบุญ', row[13]],
+    ['ข้อความถึงตัวเอง', word]
+  ].filter(function (f) { return f[1]; });
+  const bullets = facts.map(function (f) {
+    return '<tr><td width="18" valign="top" style="padding:4px 0;color:#BC264B;font-size:18px;line-height:1.5">&bull;</td><td style="padding:4px 0;font-size:16px;line-height:1.6;color:#14385E;' + F + '"><span style="color:#4A6078">' + f[0] + ':</span> ' + esc_(f[1]) + '</td></tr>';
+  }).join('');
   const rows = items.map(function (x, i) {
     return '<tr><td width="52" valign="top" style="padding:12px 0;border-bottom:1px solid #EFE7D6"><table role="presentation" cellpadding="0" cellspacing="0"><tr><td width="36" height="36" align="center" bgcolor="' + (i ? '#14385E' : '#BC264B') + '" style="border-radius:18px;color:#ffffff;font-size:18px;font-weight:bold;' + S + '">' + (i + 1) + '</td></tr></table></td>' +
-      '<td style="padding:12px 0;border-bottom:1px solid #EFE7D6;color:#14385E;font-size:17px;line-height:1.5;' + F + '"><b style="font-weight:500">' + esc_(x[0]) + '</b>' + (x[1] ? '<br><span style="font-size:14px;color:#4A6078">' + esc_(x[1]) + '</span>' : '') + '</td></tr>';
+      '<td style="padding:12px 0;border-bottom:1px solid #EFE7D6;color:#14385E;font-size:17px;line-height:1.5;' + F + '"><b style="font-weight:500">' + (x[2] ? '<a href="' + MAP + x[2] + '" style="color:#14385E;text-decoration:underline">' + esc_(x[0]) + '</a>' : esc_(x[0])) + '</b>' + (x[1] ? '<br><span style="font-size:14px;color:#4A6078">' + esc_(x[1]) + '</span>' : '') +
+      (x[2] ? '<table role="presentation" cellpadding="0" cellspacing="0" style="margin-top:8px"><tr><td bgcolor="#14385E" style="border-radius:20px"><a href="' + NAV + x[2] + '" style="display:inline-block;padding:8px 20px;font-size:14px;color:#ffffff;text-decoration:none;' + F + '">นำทาง</a></td><td width="8"></td><td style="border-radius:20px;border:1px solid #14385E"><a href="' + MAP + x[2] + '" style="display:inline-block;padding:7px 18px;font-size:14px;color:#14385E;text-decoration:none;' + F + '">ดูแผนที่</a></td></tr></table>' : '') + '</td></tr>';
   }).join('');
   const html = '<!DOCTYPE html><html lang="th"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width"><meta name="color-scheme" content="light"><style>@import url("https://fonts.googleapis.com/css2?family=Prompt:wght@300;400;500&family=Tinos:wght@400;700&display=swap");</style></head>' +
     '<body style="margin:0;padding:0;background:#F8F3E7"><div style="display:none;max-height:0;overflow:hidden">' + esc_(lead) + '</div>' +
@@ -181,14 +205,15 @@ function buildMail_(row, places) {
     '<tr><td bgcolor="#F8F3E7"><img src="' + SITE + 'email/garlands.jpg" width="600" alt="มาลาของสติมา" style="display:block;width:100%;height:auto;border:0"></td></tr>' +
     '<tr><td height="10" bgcolor="#14385E" style="font-size:0;line-height:0">&nbsp;</td></tr>' +
     '<tr><td style="padding:32px 32px 8px;color:#14385E;' + F + '"><h1 style="margin:0;font-size:27px;line-height:1.35;font-weight:400">' + esc_(title) + '</h1><p style="margin:10px 0 0;font-size:16px;line-height:1.7;color:#4A6078">' + esc_(lead) + '</p></td></tr>' +
-    '<tr><td style="padding:12px 32px 8px"><table role="presentation" width="100%" cellpadding="0" cellspacing="0">' + rows + '</table></td></tr>' +
-    (word ? '<tr><td align="center" style="padding:22px 32px 6px;color:#14385E;font-size:18px;line-height:1.6;' + F + '"><div style="border-top:1px solid #CEB18B;border-bottom:1px solid #CEB18B;padding:18px 8px">“' + esc_(word) + '”</div></td></tr>' : '') +
+    '<tr><td style="padding:16px 32px 4px"><table role="presentation" width="100%" cellpadding="0" cellspacing="0" bgcolor="#F8F3E7"><tr><td style="padding:14px 20px"><table role="presentation" cellpadding="0" cellspacing="0">' + bullets + '</table></td></tr></table></td></tr>' +
+    '<tr><td style="padding:22px 32px 0;color:#14385E;font-size:20px;' + F + '">' + (merit ? 'ที่ที่เลือกไว้ เรียงตามลำดับ' : 'สิ่งที่อยู่บนบอร์ด') + '</td></tr>' +
+    '<tr><td style="padding:6px 32px 8px"><table role="presentation" width="100%" cellpadding="0" cellspacing="0">' + rows + '</table></td></tr>' +
     '<tr><td align="center" style="padding:16px 32px 30px;' + F + '"><a href="' + SITE + '" style="color:#14385E;font-size:15px">กลับไปทำอีกใบ</a></td></tr>' +
     '<tr><td align="center" bgcolor="#14385E" style="padding:34px 28px;color:#ffffff;' + F + '"><p style="margin:0;font-size:22px;line-height:1.45">' + cta[0] + '</p><p style="margin:10px 0 22px;font-size:15px;line-height:1.7;color:#DFE7EE">' + cta[1] + '</p>' +
     '<table role="presentation" cellpadding="0" cellspacing="0"><tr><td bgcolor="#F6C873" style="border-radius:30px"><a href="' + LINE_URL + '" style="display:inline-block;padding:14px 32px;color:#14385E;font-size:17px;font-weight:500;text-decoration:none;' + F + '">' + cta[2] + '</a></td></tr></table>' +
     '<p style="margin:18px 0 0;font-size:14px;color:#DFE7EE">LINE @satima24 &nbsp; โทร 064-553-9516</p></td></tr></table>' +
     '<p style="max-width:560px;margin:18px auto 0;font-size:12px;line-height:1.7;color:#4A6078;' + F + '">คุณได้รับอีเมลนี้เพราะมีการกรอกอีเมลนี้ในกิจกรรม Vision Board 2027 ของสติมา ถ้าไม่ใช่คุณ หรืออยากให้ลบข้อมูล ตอบกลับอีเมลนี้ได้เลย</p></td></tr></table></body></html>';
-  const text = title + '\n' + lead + '\n\n' + items.map(function (x, i) { return (i + 1) + '. ' + x[0] + (x[1] ? ' (' + x[1] + ')' : ''); }).join('\n') +
-    (word ? '\n\n"' + word + '"' : '') + '\n\n' + cta[0] + '\n' + cta[1] + '\nLINE @satima24 ' + LINE_URL + '\nโทร 064-553-9516\n\nถ้าไม่ใช่คุณที่กรอกอีเมลนี้ หรืออยากให้ลบข้อมูล ตอบกลับอีเมลนี้ได้เลย';
+  const text = title + '\n' + lead + '\n\n' + facts.map(function (f) { return '• ' + f[0] + ': ' + f[1]; }).join('\n') + '\n\n' +
+    items.map(function (x, i) { return (i + 1) + '. ' + x[0] + (x[1] ? ' (' + x[1] + ')' : '') + (x[2] ? '\n   นำทาง: ' + NAV + x[2] : ''); }).join('\n') + '\n\n' + cta[0] + '\n' + cta[1] + '\nLINE @satima24 ' + LINE_URL + '\nโทร 064-553-9516\n\nถ้าไม่ใช่คุณที่กรอกอีเมลนี้ หรืออยากให้ลบข้อมูล ตอบกลับอีเมลนี้ได้เลย';
   return { subject: (merit ? 'สรุปที่ทำบุญปี 2027 ของ' : 'สรุป Vision Board 2027 ของ') + hi, html: html, text: text };
 }
