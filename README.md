@@ -3,7 +3,8 @@
 เว็บกิจกรรมของสติมา มี 2 เมนู คือ Vision Board และ ปี 2027 อยากทำบุญที่ไหน
 
 - `index.html` หน้าเว็บทั้งหมดในไฟล์เดียว เปิดผ่าน GitHub Pages ได้เลย
-- `apps-script/Code.gs` โค้ดที่วางใน Google Apps Script เพื่อบันทึกข้อมูลลง Google Sheet
+- `email/` ภาพที่ใช้ในอีเมลสรุป ห้ามลบ
+- `apps-script/Code.gs` โค้ดที่วางใน Google Apps Script เพื่อบันทึกข้อมูลลง Google Sheet และส่งอีเมลสรุป
 
 ## เชื่อมกับ Google Sheet
 

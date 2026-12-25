@@ -207,16 +207,17 @@ dialog::backdrop{background:#0d2a49b3}
   <p class="note" id="test" style="margin:0 40px 14px 0" hidden>เว็บนี้อยู่ในช่วงทดสอบ ข้อมูลที่กรอกจะยังไม่ถูกบันทึก</p>
   <h2 id="dh"></h2>
   <label class="f" for="email">อีเมล <span class="req">*</span><input class="in" id="email" type="email" autocomplete="email" inputmode="email" maxlength="120" placeholder="name@example.com"></label>
+  <p class="small" id="mailto" style="margin-top:8px;color:var(--ink)" hidden>ระบบจะส่งสรุปสิ่งที่คุณเลือกเข้าอีเมลนี้ให้</p>
   <p style="margin-top:18px;font-weight:400">ปีหน้าอยากทำบุญช่วงไหน <span class="small">(ข้ามได้ เลือกได้หลายข้อ)</span></p>
   <div id="occ"></div>
-  <label class="ck" style="margin-top:14px"><input type="checkbox" id="ok"><span>ยินยอมให้ สติมา เก็บชื่อ อีเมล เวลาที่เข้าเล่น และสิ่งที่เลือกหรือพิมพ์ไว้ เพื่อดูสถิติและความสนใจของลูกค้า (จำเป็น)</span></label>
-  <label class="ck"><input type="checkbox" id="news"><span>รับข่าวและโปรโมชันทางอีเมล (ไม่บังคับ)</span></label>
+  <label class="ck" style="margin-top:14px"><input type="checkbox" id="ok"><span id="okt">ยินยอมให้สติมาเก็บชื่อ อีเมล เวลาที่เข้าเล่น และสิ่งที่เลือกไว้ เพื่อดูสถิติ (จำเป็น)</span></label>
   <p class="small">เราไม่ได้รับรูปของคุณ ขอดู แก้ หรือลบข้อมูลได้ที่ LINE @satima24</p>
   <p id="err" role="alert"></p>
   <div class="row" style="margin-top:12px"><button type="button" class="txt" id="cancel">กลับไปแก้</button><button class="pill" id="send">ส่งและรับภาพ</button></div>
 </form>
 <div id="done" hidden>
   <h2 id="dn"></h2><p>ตั้งเป็นวอลเปเปอร์ หรือแชร์ลงสตอรีได้เลย</p>
+  <p id="sent" style="font-weight:400" role="status"></p>
   <p class="note" id="pre" hidden>นี่คือหน้าตัวอย่าง อีเมลและคำตอบยังไม่ถูกบันทึก</p>
   <img id="out" alt="ผลงานของคุณ">
   <p class="small" style="text-align:center">ใช้มือถืออยู่ แตะค้างที่ภาพเพื่อเซฟ</p>
@@ -453,15 +454,15 @@ const show=(a)=>{$('form').hidden=a;$('done').hidden=!a};
 $('get').onclick=()=>{if(!S.who.trim()){$('whoe').textContent='ใส่ชื่อก่อนนะ';$('who').classList.add('bad');$('who').focus();$('who').scrollIntoView({block:'center'});return}if(mode()&&!S.go.length){$('liste').textContent='ติ๊กอย่างน้อย 1 ที่ก่อนเซฟ';$('zones').scrollIntoView({block:'center'});return}sel=-1;ui();show(false);$('err').textContent='';$('dlg').showModal()};
 $('cancel').onclick=$('close').onclick=()=>$('dlg').close();
 const api=()=>typeof google!=='undefined'&&google.script&&google.script.run;
-const web=(fn,d)=>fetch(API,{method:'POST',body:JSON.stringify({fn,d})}).then(x=>x.json()).then(x=>{if(!x.ok)throw Error(x.error);return'ok'});
+const web=(fn,d)=>fetch(API,{method:'POST',body:JSON.stringify({fn,d})}).then(x=>x.json()).then(x=>{if(!x.ok)throw Error(x.error);return x});
 const post=d=>new Promise((ok,no)=>api()?google.script.run.withSuccessHandler(ok).withFailureHandler(no).saveResponse(d):API?web('save',d).then(ok,no):ok('demo'));
 let saved='';
 $('form').onsubmit=async e=>{e.preventDefault();const m=$('email').value.trim(),bad=t=>{$('err').textContent=t};
  if(!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(m)){$('email').focus();return bad('กรอกอีเมลให้ครบ เช่น name@example.com')}
  if(!$('ok').checked){$('ok').focus();return bad('ติ๊กยินยอมก่อน แล้วกดส่งอีกครั้ง')}
  bad('');$('send').disabled=true;$('send').textContent='กำลังส่ง';
- const M=mode(),d={sid:SID,start:START,name:S.who.trim(),email:m,consent:true,news:$('news').checked,activity:MENU[M].n,topic:M?[...new Set(S.go.map(p=>p.t))].join(', '):CATS[S.c][0],platform:SIZ[S.z][0],places:M?S.go.map(p=>({n:p.n,p:p.p,z:p.z,t:p.t})):[],message:M?S.note:S.title+' / '+S.word,style:M?'การ์ดสี'+['ครีม','น้ำเงิน','แดงทับทิม','ดาวเรือง'][S.k]:STY[S.s],photos:M?0:photos.slice(0,CNT[S.s]).filter(Boolean).length,occasions:[...document.querySelectorAll('#occ :checked')].map(x=>x.value).join(', ')};
- try{const id=JSON.stringify(d);if(saved!==id){const r=await post(d);saved=id;$('pre').hidden=r!=='demo'}
+ const M=mode(),d={sid:SID,start:START,name:S.who.trim(),email:m,consent:true,activity:MENU[M].n,topic:M?[...new Set(S.go.map(p=>p.t))].join(', '):CATS[S.c][0],platform:SIZ[S.z][0],places:M?S.go.map(p=>({n:p.n,p:p.p,z:p.z,t:p.t})):[],message:M?S.note:S.title+' / '+S.word,style:M?'การ์ดสี'+['ครีม','น้ำเงิน','แดงทับทิม','ดาวเรือง'][S.k]:STY[S.s],items:M?[]:Array.from({length:CNT[S.s]},(_,i)=>(photos[i]||S.demo)?(caps[i]??CATS[S.c][6][i]):caps[i]||'').filter(Boolean),photos:M?0:photos.slice(0,CNT[S.s]).filter(Boolean).length,occasions:[...document.querySelectorAll('#occ :checked')].map(x=>x.value).join(', ')};
+ try{const id=JSON.stringify(d);if(saved!==id){const r=await post(d);saved=id;$('pre').hidden=r!=='demo';$('sent').textContent=r&&r.mail==='sent'?'ส่งสรุปไปที่ '+m+' แล้ว ถ้าไม่เจอ ลองดูในกล่องสแปมหรือโปรโมชัน':r&&r.mail==='queued'?'สรุปจะตามไปที่ '+m+' ภายในวันพรุ่งนี้':''}
   await Promise.all(CATS[S.c][5].split(' ').map(i=>$('p-'+i).decode().catch(()=>{})));await document.fonts.ready;const[,W,H]=SIZ[S.z],c=document.createElement('canvas');c.width=W;c.height=H;c.final=true;M?card(c,W,H):draw(c,W,H,S.s);outUrl=c.toDataURL('image/jpeg',.93);fileName=M?'satima-merit-card-2027.jpg':'satima-vision-board-2027.jpg';$('out').src=outUrl;show(true)}
  catch(x){bad('ยังบันทึกไม่สำเร็จ ตรวจอินเทอร์เน็ตแล้วกดส่งอีกครั้ง')}
  $('send').disabled=false;$('send').textContent='ส่งและรับภาพ'};
@@ -469,7 +470,7 @@ if(window.claude&&claude.use){$('save').hidden=true;claude.use('downloads').then
 $('save').onclick=async()=>{try{const b=atob(outUrl.split(',')[1]),a=new Uint8Array(b.length);for(let i=0;i<b.length;i++)a[i]=b.charCodeAt(i);const bl=new Blob([a],{type:'image/jpeg'});
  if(saver)return await saver.save({filename:fileName,data:bl});const l=document.createElement('a');l.href=URL.createObjectURL(bl);l.download=fileName;document.body.append(l);l.click();l.remove()}catch(e){}};
 for(const i in ART){const m=new Image();m.id='p-'+i;m.alt='';m.onload=paint;m.src='data:image/svg+xml,'+encodeURIComponent("<svg xmlns='http:/"+"/www.w3.org/2000/svg' width='720' height='780' viewBox='0 0 120 130'>"+ART[i]+'</svg>');$('imgs').append(m)}
-ui();$('test').hidden=!!(api()||API);if(api())google.script.run.logVisit(SID);else if(API)web('visit',SID).catch(()=>{});
+ui();$('test').hidden=!!(api()||API);const canMail=x=>{if(!x||!x.mail)return;$('mailto').hidden=false;$('okt').textContent='ตกลงให้สติมาเก็บชื่อ อีเมล และสิ่งที่เลือก เพื่อส่งสรุปให้และดูสถิติการเล่น (จำเป็น)'};if(api())google.script.run.withSuccessHandler(canMail).logVisit(SID);else if(API)web('visit',SID).then(canMail).catch(()=>{});
 Promise.all(['500 40px Anuphan','400 40px Tinos','700 40px Tinos','500 40px Prompt','400 40px Prompt'].map(f=>document.fonts.load(f,'สติ Vision 2027'))).then(paint,paint);
 addEventListener('load',paint);
 }
